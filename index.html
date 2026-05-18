@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prityarth's Digital World</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Fullscreen game shell — canvas + layered UI -->
+  <div id="game-container">
+    <canvas id="game-canvas" aria-label="Game world canvas"></canvas>
+
+    <!-- Persistent HUD layer (hidden during title screen) -->
+    <div id="ui-layer" class="hidden" aria-hidden="true">
+      <div class="hud-corner hud-top-left">
+        <span class="hud-label">DIGITAL WORLD</span>
+      </div>
+      <div class="hud-corner hud-top-right">
+        <div class="minimap-panel">
+          <span class="minimap-label">SECTOR MAP</span>
+          <canvas id="minimap-canvas" width="120" height="120" aria-label="World minimap"></canvas>
+        </div>
+      </div>
+      <div class="hud-corner hud-bottom-left">
+        <span class="hud-hint">WASD / Arrows to move</span>
+      </div>
+      <div id="interact-prompt" class="interact-prompt hidden" aria-live="polite">
+        <span class="prompt-key">E</span>
+        <span id="interact-prompt-text" class="prompt-text">Press E to Enter</span>
+      </div>
+    </div>
+
+    <!-- Scene transition fade -->
+    <div id="transition-overlay" aria-hidden="true"></div>
+
+    <!-- Reusable dialogue panel (Phase 3) -->
+    <div id="dialogue-box" class="dialogue-box hidden" role="dialog" aria-modal="true" aria-labelledby="dialogue-title">
+      <div class="dialogue-glow" aria-hidden="true"></div>
+      <div class="dialogue-inner">
+        <div class="dialogue-header">
+          <h2 id="dialogue-title" class="dialogue-title"></h2>
+          <span class="dialogue-close-hint">ESC / Enter</span>
+        </div>
+        <div id="dialogue-body" class="dialogue-body"></div>
+        <ul id="dialogue-bullets" class="dialogue-bullets hidden"></ul>
+        <p class="dialogue-cursor-line"><span id="dialogue-text"></span><span class="dialogue-cursor">▌</span></p>
+      </div>
+    </div>
+
+    <!-- Achievement toast -->
+    <div id="achievement-toast" class="achievement-toast hidden" role="status" aria-live="polite">
+      <span class="achievement-icon">★</span>
+      <div class="achievement-content">
+        <span class="achievement-tag">Achievement</span>
+        <span id="achievement-title" class="achievement-title"></span>
+      </div>
+    </div>
+
+    <!-- Skill card panel (Phase 4) -->
+    <div id="skill-card" class="skill-card hidden" role="dialog" aria-modal="true" aria-labelledby="skill-card-title">
+      <div class="skill-card-glow" aria-hidden="true"></div>
+      <div class="skill-card-inner">
+        <div class="skill-card-header">
+          <h2 id="skill-card-title" class="skill-card-title"></h2>
+          <span class="skill-card-close-hint">ESC / Enter</span>
+        </div>
+        <ul id="skill-card-list" class="skill-card-list"></ul>
+      </div>
+    </div>
+
+    <!-- Project modal (Phase 5) -->
+    <div id="project-modal" class="project-modal hidden" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <div class="project-modal-glow" aria-hidden="true"></div>
+      <div class="project-modal-inner">
+        <div class="project-modal-header">
+          <h2 id="project-modal-title" class="project-modal-title"></h2>
+          <span class="modal-close-hint">ESC / Enter</span>
+        </div>
+        <p id="project-modal-desc" class="project-modal-desc"></p>
+        <div id="project-modal-stack" class="project-modal-stack"></div>
+        <p id="project-modal-role" class="project-modal-role"></p>
+        <div class="project-modal-actions">
+          <button id="project-github-btn" class="modal-btn modal-btn-github" type="button">GitHub</button>
+          <button id="project-demo-btn" class="modal-btn modal-btn-demo" type="button">Live Demo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trophy card (Phase 6) -->
+    <div id="trophy-card" class="trophy-card hidden" role="dialog" aria-modal="true" aria-labelledby="trophy-card-title">
+      <div class="trophy-card-glow" aria-hidden="true"></div>
+      <div class="trophy-card-inner">
+        <div class="trophy-card-header">
+          <span class="trophy-card-icon">🏆</span>
+          <h2 id="trophy-card-title" class="trophy-card-title"></h2>
+          <span class="modal-close-hint">ESC / Enter</span>
+        </div>
+        <p id="trophy-card-desc" class="trophy-card-desc"></p>
+      </div>
+    </div>
+
+    <!-- Quick notify toast (copy / status) -->
+    <div id="notify-toast" class="notify-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Title screen overlay — removed on Enter -->
+    <div id="overlay-layer" aria-live="polite">
+      <div class="overlay-scanlines" aria-hidden="true"></div>
+      <div class="overlay-vignette" aria-hidden="true"></div>
+
+      <div class="title-content">
+        <p class="title-tag">SYSTEM ONLINE</p>
+        <h1 class="title-main">
+          <span class="title-line">Welcome to</span>
+          <span class="title-highlight">Prityarth's Digital World</span>
+        </h1>
+        <p class="title-subtitle">
+          Frontend Developer | BCA Student | Inspiria Knowledge Campus
+        </p>
+        <div class="title-divider" aria-hidden="true"></div>
+        <p class="title-prompt">
+          <span class="prompt-key">Enter</span>
+          <span class="prompt-text">Press Enter to Start</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="phase5-6.js"></script>
+</body>
+</html>
